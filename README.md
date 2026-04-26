@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Income Tax e-Filing Simulation Platform
 
-## Getting Started
+An EdTech platform simulating India's Income Tax e-Filing portal for student practice with mentor assignments.
 
-First, run the development server:
+> ⚠️ For educational use only. Not affiliated with Income Tax Department, Government of India.
+
+## Tech Stack
+- **Frontend**: Next.js 14 (App Router), TypeScript, Tailwind CSS v4
+- **Database**: Supabase (PostgreSQL + Auth)
+- **UI**: shadcn/ui, Recharts, Lucide Icons
+- **Forms**: React Hook Form + Zod
+- **Hosting**: Vercel
+
+## Quick Start
 
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. Copy env file and fill in your Supabase credentials
+cp .env.local.example .env.local
+
+# 3. Run database schema
+# Paste supabase/schema.sql into Supabase SQL Editor and run
+
+# 4. Seed test data
+npm run seed
+
+# 5. Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Seed Credentials
+- Admin: admin@itrsim.edu / Admin@1234
+- Mentor 1: mentor1@itrsim.edu / Mentor@1234
+- Students: student1@itrsim.edu ... student10@itrsim.edu / Student@1234
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ITR Filing Wizard
+8-step wizard at /itr/new/[assignmentId]:
+1. Personal Information
+2. ITR Form Selection
+3. Income Details (Salary, House Property, Capital Gains, Other Sources)
+4. Deductions (80C, 80D, 80E, 80G, 80TTA, 80CCD)
+5. Tax Computation (Old vs New regime, auto-calculated)
+6. Tax Paid Details
+7. Bank Account
+8. Declaration & e-Verify
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tax Engine (FY 2024-25)
+Run tests: `npm run test:tax`
 
-## Learn More
+Old Regime slabs, New Regime slabs, Surcharge, Rebate 87A, Health & Education Cess (4%), HRA Exemption, Capital Gains (STCG/LTCG).
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment (Vercel)
+1. Push to GitHub
+2. Import at vercel.com
+3. Add env vars in Vercel dashboard
+4. Set Supabase Auth redirect URL to your Vercel domain
